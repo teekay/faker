@@ -1481,6 +1481,75 @@ class TestHeIl:
             assert isinstance(country, str)
             assert country in HeIlAddressProvider.countries
 
+    def test_romanized_street_title(self, faker, num_samples):
+        for _ in range(num_samples):
+            result = faker.romanized_street_title()
+            assert isinstance(result, str)
+            assert result in HeIlAddressProvider.romanized_street_titles
+
+    def test_romanized_city_name(self, faker, num_samples):
+        for _ in range(num_samples):
+            result = faker.romanized_city_name()
+            assert isinstance(result, str)
+            assert result in HeIlAddressProvider.romanized_city_names
+
+    def test_romanized_country(self, faker, num_samples):
+        for _ in range(num_samples):
+            result = faker.romanized_country()
+            assert isinstance(result, str)
+            assert result in HeIlAddressProvider.romanized_countries
+
+    def test_romanized_street_address(self, faker, num_samples):
+        for _ in range(num_samples):
+            result = faker.romanized_street_address()
+            assert isinstance(result, str)
+            parts = result.rsplit(" ", 1)
+            assert len(parts) == 2
+            assert parts[0] in HeIlAddressProvider.romanized_street_titles
+            assert parts[1].isdigit()
+
+    def test_romanized_address(self, faker, num_samples):
+        for _ in range(num_samples):
+            result = faker.romanized_address()
+            assert isinstance(result, str)
+            assert ", " in result
+            parts = result.split(", ")
+            assert len(parts) == 3
+            assert parts[1] in HeIlAddressProvider.romanized_city_names
+            assert len(parts[2]) == 7 and parts[2].isdigit()
+
+    def test_street_title_pair(self, faker, num_samples):
+        for _ in range(num_samples):
+            pair = faker.street_title_pair()
+            assert isinstance(pair, tuple)
+            assert len(pair) == 2
+            assert pair[0] in HeIlAddressProvider.street_titles
+            assert pair[1] in HeIlAddressProvider.romanized_street_titles
+
+    def test_city_name_pair(self, faker, num_samples):
+        for _ in range(num_samples):
+            pair = faker.city_name_pair()
+            assert isinstance(pair, tuple)
+            assert len(pair) == 2
+            assert pair[0] in HeIlAddressProvider.city_names
+            assert pair[1] in HeIlAddressProvider.romanized_city_names
+
+    def test_country_pair(self, faker, num_samples):
+        for _ in range(num_samples):
+            pair = faker.country_pair()
+            assert isinstance(pair, tuple)
+            assert len(pair) == 2
+            assert pair[0] in HeIlAddressProvider.countries
+            assert pair[1] in HeIlAddressProvider.romanized_countries
+
+    def test_backwards_compat(self, faker):
+        assert len(HeIlAddressProvider.street_titles) == 499
+        assert len(HeIlAddressProvider.city_names) == 100
+        assert len(HeIlAddressProvider.countries) == 245
+        assert all(isinstance(s, str) for s in HeIlAddressProvider.street_titles)
+        assert all(isinstance(s, str) for s in HeIlAddressProvider.city_names)
+        assert all(isinstance(s, str) for s in HeIlAddressProvider.countries)
+
 
 class TestHiIn:
     """Test hi_IN address provider methods"""

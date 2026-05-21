@@ -1157,6 +1157,60 @@ class TestHeIL(unittest.TestCase):
         last_name = self.fake.last_name()
         assert last_name in HeILProvider.last_names
 
+    def test_romanized_name(self):
+        for _ in range(100):
+            name = self.fake.romanized_name()
+            assert name and all(ord(c) < 128 for c in name)
+
+    def test_romanized_name_male(self):
+        for _ in range(100):
+            name = self.fake.romanized_name_male()
+            assert name and all(ord(c) < 128 for c in name)
+
+    def test_romanized_name_female(self):
+        for _ in range(100):
+            name = self.fake.romanized_name_female()
+            assert name and all(ord(c) < 128 for c in name)
+
+    def test_first_romanized_name(self):
+        name = self.fake.first_romanized_name()
+        assert name
+        assert isinstance(name, str)
+        assert name in HeILProvider.first_romanized_names
+
+    def test_first_romanized_name_male(self):
+        name = self.fake.first_romanized_name_male()
+        assert name
+        assert isinstance(name, str)
+        assert name in HeILProvider.first_romanized_names_male
+
+    def test_first_romanized_name_female(self):
+        name = self.fake.first_romanized_name_female()
+        assert name
+        assert isinstance(name, str)
+        assert name in HeILProvider.first_romanized_names_female
+
+    def test_last_romanized_name(self):
+        name = self.fake.last_romanized_name()
+        assert name
+        assert isinstance(name, str)
+        assert name in HeILProvider.last_romanized_names
+
+    def test_first_name_pair(self):
+        pair = self.fake.first_name_pair()
+        assert pair
+        assert len(pair) == 3
+        assert isinstance(pair[0], str)  # Hebrew
+        assert isinstance(pair[1], str)  # Romanized
+        assert isinstance(pair[2], float)  # Weight
+
+    def test_last_name_pair(self):
+        pair = self.fake.last_name_pair()
+        assert pair
+        assert len(pair) == 2
+        assert isinstance(pair[0], str)  # Hebrew
+        assert isinstance(pair[1], str)  # Romanized
+
 
 class TestHiIN(unittest.TestCase):
     """Tests person in the hi_IN locale"""
